@@ -1,0 +1,17 @@
+[package]
+name = "ascending_camera"
+version = "0.8.1"
+authors = ["S.J.R. van Schaik", "Andrew Wheeler <genusistimelord@gmail.com>"]
+license = "MIT OR Apache-2.0"
+edition = "2024"
+rust-version = "1.94"
+readme = "README.md"
+documentation = "https://docs.rs/ascending_camera"
+keywords = ["wgpu", "camera", "rendering"]
+repository = "https://github.com/AscendingCreations/AscendingCamera"
+description = "A basic camera solution for Rendering"
+categories = ["game-development"]
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+glam = { version = "0.32.0", features = ["bytemuck", "mint"] }
