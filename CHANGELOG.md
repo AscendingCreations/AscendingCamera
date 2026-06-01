@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ## Unreleased
 
+## 0.9.0 (1. June, 2026)
+### Changed
+- Updated Glam to 0.33.0
+
 ## 0.8.1 (5. March, 2026)
 ### Changed
 - Migrated to own Repo.
