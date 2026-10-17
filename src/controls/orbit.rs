@@ -1,5 +1,5 @@
 use super::Controls;
-use glam::{Mat4, Vec3};
+use glam::{Mat4, Vec3, camera::rh};
 
 #[derive(Clone, Debug, Default)]
 pub struct OrbitInputs {
@@ -192,7 +192,7 @@ impl Controls for OrbitControls {
             let sideward = Vec3::Y.cross(forward).normalize();
             let upward = forward.cross(sideward).normalize();
 
-            self.view = Mat4::look_at_rh(self.eye, self.center, upward);
+            self.view = rh::view::look_at_mat4(self.eye, self.center, upward);
         }
 
         self.changed = false;

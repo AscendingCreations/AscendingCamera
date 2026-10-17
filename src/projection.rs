@@ -1,5 +1,5 @@
 use glam::Mat4;
-
+use glam::camera::rh;
 #[derive(Clone, Copy, Debug)]
 pub enum Projection {
     Orthographic {
@@ -28,13 +28,15 @@ impl From<Projection> for Mat4 {
                 top,
                 near,
                 far,
-            } => Mat4::orthographic_rh(left, right, bottom, top, near, far),
+            } => rh::proj::directx::orthographic(
+                left, right, bottom, top, near, far,
+            ),
             Projection::Perspective {
                 fov,
                 aspect_ratio,
                 near,
                 far,
-            } => Mat4::perspective_rh_gl(fov, aspect_ratio, near, far),
+            } => rh::proj::opengl::perspective(fov, aspect_ratio, near, far),
         }
     }
 }

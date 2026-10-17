@@ -1,5 +1,5 @@
 use super::Controls;
-use glam::{Mat4, Vec3};
+use glam::{Mat4, Vec3, camera::rh};
 
 #[derive(Clone, Debug, Default)]
 pub struct FirstPersonInputs {
@@ -201,7 +201,7 @@ impl Controls for FirstPersonControls {
 
         if changed {
             // Calculate the view matrix.
-            self.view = Mat4::look_at_rh(
+            self.view = rh::view::look_at_mat4(
                 self.position,
                 self.position + self.direction,
                 self.up,
